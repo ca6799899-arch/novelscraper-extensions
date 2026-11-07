@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+# Recorded site pages for scripts/test-plugins.mjs: local only, never committed.
+recordings/
