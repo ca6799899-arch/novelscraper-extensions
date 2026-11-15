@@ -4,7 +4,7 @@
     "name": "Free Web Novel",
     "site": "https://freewebnovel.com/",
     "lang": "English",
-    "version": "2.2.5",
+    "version": "2.2.6",
     "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/freewebnovel.js",
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/freewebnovel.png"
   },
