@@ -100,6 +100,11 @@ class Example {
   async parseChapter(chapterPath) { return '<p>...</p>'; }
 
   resolveUrl = (path, isNovel) => site + path;   // optional: the page's web address
+
+  // Optional, NovelScraper only: a novel's cover on its own, for a site whose
+  // lists and search leave covers out. The app asks for the novels on screen,
+  // one at a time, so keep it to a single cheap request.
+  async coverOf(novelPath) { return '...'; }
 }
 
 exports.default = new Example();

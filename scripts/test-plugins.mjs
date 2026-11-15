@@ -9,7 +9,8 @@
 //
 // Ids may be given whole (novelscraper.royalroad) or by file name (royalroad);
 // none means every plugin. Each plugin is taken through its popular and latest
-// lists, a search, a novel and that novel's first chapter.
+// lists, a search, a novel (and its cover on its own, for a plugin with coverOf)
+// and that novel's first chapter.
 //
 // Recordings live in recordings/<id>/ and stay on this machine (they hold the
 // sites' pages, novels' text included, so they are not committed). Recording
@@ -254,6 +255,8 @@ async function run(pluginId, code, expected) {
   const recordedNovel = expected?.novel?.path;
   for (const item of recordedNovel ? tries.filter(i => i.path === recordedNovel).concat(tries).slice(0, 1) : tries) {
     const novel = await step('novel', async () => JSON.parse(await host('__novel')(pluginId, item.path)));
+    // A source whose lists leave covers out looks each one up (coverOf).
+    if (info.hasCoverOf) await step('cover', async () => (await host('__cover')(pluginId, item.path)) || null);
     let chapters = novel?.chapters ?? [];
     if (!chapters.length && info.hasParsePage && novel?.totalPages) {
       const page = await step('page', async () => JSON.parse(await host('__page')(pluginId, item.path, 1)));

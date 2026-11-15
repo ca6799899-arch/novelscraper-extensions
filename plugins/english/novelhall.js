@@ -1,8 +1,8 @@
 // NovelScraper source plugin (LNReader plugin format): novelhall.com.
 // Based on LNReader's "novelhall" plugin (lnreader-plugins, built at plugins/v3.0.0),
 // with the plugin id changed to this repository's, and fixed for the site as it
-// is now: the title, the summary, chapters in reading order, and list titles the
-// site cuts short.
+// is now: the title, the summary, chapters in reading order, list titles the
+// site cuts short, and covers for its lists (coverOf).
 //
 // lnreader-plugins, MIT License, Copyright (c) 2021 Rajarshee Chatterjee
 // https://github.com/lnreader/lnreader-plugins/blob/master/LICENSE
@@ -32,7 +32,7 @@ const idOf = path => Number((path.match(/\/(\d+)\.html$/) || [])[1]);
 class NovelHall {
   id = 'novelscraper.novelhall';
   name = 'Novel Hall';
-  version = '1.0.5';
+  version = '1.0.6';
   icon = 'src/en/novelhall/icon.png';
   site = site;
 
@@ -71,6 +71,18 @@ class NovelHall {
       genres: tags.find('a').map((_, a) => $(a).text()).get().join(','),
       chapters,
     };
+  }
+
+  // A NovelScraper addition to the format. The site's lists and search show no
+  // covers, only each novel's own page does; the app asks for the novels on
+  // screen, one at a time.
+  // The one tag is read straight from the text: parsing a whole novel page
+  // took several times as long as fetching it.
+  async coverOf(novelPath) {
+    const html = await (await fetchApi(urlOf(novelPath))).text();
+    const tag = html.match(/<meta[^>]+property=["']og:image["'][^>]*>/i);
+    const url = tag && tag[0].match(/content=["']([^"']+)["']/i);
+    return url ? url[1] : load(html)('meta[property="og:image"]').attr('content') || undefined;
   }
 
   async parseChapter(chapterPath) {
