@@ -49,7 +49,7 @@
     "name": "NovelCool",
     "site": "https://www.novelcool.com",
     "lang": "English",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelcool.js",
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelcool.png"
   },
@@ -121,7 +121,7 @@
     "name": "Wuxiabox",
     "site": "https://www.wuxiabox.com",
     "lang": "English",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/wuxiabox.js",
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/wuxiabox.png"
   },
