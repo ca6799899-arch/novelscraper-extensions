@@ -82,10 +82,26 @@ function storeBody(bytes) {
 const bytesOf = stored => (stored.base64 != null ? Buffer.from(stored.base64, 'base64') : Buffer.from(stored.text, 'utf8'));
 
 /** A plugin's recordings by request, whichever recorder wrote them. */
+const OWN_FILES = new Set(['expected.json', 'clock.json']);
+
+/**
+ * The time a recording was made, for the plugins' clock in a replay: from
+ * clock.json, written when this script records, or else the earliest Date
+ * header the site sent (a recording the app made). Null when neither is there.
+ */
+function recordedClock(dir, recorded) {
+  const file = join(dir, 'clock.json');
+  if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8')).start;
+  const dates = [...recorded.values()]
+    .map(r => Date.parse(Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === 'date')?.[1] ?? ''))
+    .filter(Number.isFinite);
+  return dates.length ? Math.min(...dates) : null;
+}
+
 function recordingsIn(dir) {
   const byKey = new Map();
   if (!existsSync(dir)) return byKey;
-  for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'expected.json')) {
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.json') && !OWN_FILES.has(f))) {
     const rec = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     byKey.set(keyOf(rec.method, rec.url, rec.requestBody), rec);
   }
@@ -119,6 +135,16 @@ async function run(pluginId, code, expected) {
   let lastLive = 0;
   const storage = new Map();
   const requests = [];
+  // The plugins' clock starts when the recording was made and moves only as
+  // they sleep, so dates a site gives as "3 hours ago" come out the same in
+  // every replay, and waits measured on it still end.
+  const start = mode === 'record' ? Math.floor(Date.now() / 1000) * 1000 : recordedClock(dir, recorded);
+  let slept = 0;
+  const now = () => (start == null ? Date.now() : start + slept);
+  if (mode === 'record') {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'clock.json'), JSON.stringify({ start }) + '\n');
+  }
 
   async function fetchNative(requestJson) {
     const r = JSON.parse(requestJson);
@@ -176,7 +202,10 @@ async function run(pluginId, code, expected) {
   const native = {
     log: (level, msg) => { if (process.env.VERBOSE) console.log(`  [${level}] ${msg}`); },
     fetch: fetchNative,
-    sleep: ms => (mode === 'record' ? sleep(Number(ms)) : Promise.resolve()),
+    sleep: ms => {
+      slept += Math.max(0, Number(ms) || 0);
+      return mode === 'record' ? sleep(Number(ms)) : Promise.resolve();
+    },
     decode: (b64, label) => new TextDecoder(label).decode(Buffer.from(b64, 'base64')),
     urlencode: () => { throw new Error('only UTF-8 URL encoding is supported here'); },
     storageGet: (_, k) => storage.get(k) ?? '',
@@ -186,7 +215,21 @@ async function run(pluginId, code, expected) {
     body: id => Buffer.from(bodies.get(String(id)) ?? []).toString('base64'),
     userAgent: () => USER_AGENT,
   };
-  const context = vm.createContext({ __native: native });
+  const context = vm.createContext({ __native: native, __now: now });
+  vm.runInContext(`(() => {
+    const Real = Date, now = __now;
+    function Clock(...a) {
+      if (!new.target) return new Real(now()).toString();
+      return a.length ? new Real(...a) : new Real(now());
+    }
+    Clock.prototype = Real.prototype;
+    Object.defineProperty(Real.prototype, 'constructor', { value: Clock, writable: true, configurable: true });
+    Clock.now = () => now();
+    Clock.parse = Real.parse;
+    Clock.UTC = Real.UTC;
+    globalThis.Date = Clock;
+    delete globalThis.__now;
+  })()`, context, { filename: 'clock.js' });
   vm.runInContext(hostCode, context, { filename: 'host.js' });
   const host = name => (...a) => vm.runInContext(name, context)(...a);
 
