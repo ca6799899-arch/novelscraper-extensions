@@ -27,15 +27,6 @@
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelarchive.png"
   },
   {
-    "id": "novelscraper.novelbin",
-    "name": "Novel Bin (novel-bin.com)",
-    "site": "https://novel-bin.com/",
-    "lang": "English",
-    "version": "1.0.0",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelbin.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelbin.png"
-  },
-  {
     "id": "novelscraper.novelbuddy",
     "name": "NovelBuddy",
     "site": "https://novelbuddy.me/",
@@ -79,6 +70,15 @@
     "version": "1.0.2",
     "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelphoenix.js",
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelphoenix.png"
+  },
+  {
+    "id": "novelscraper.novelping",
+    "name": "NovelPing",
+    "site": "https://novelping.com/",
+    "lang": "English",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelping.js",
+    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelping.png"
   },
   {
     "id": "novelscraper.openquill",

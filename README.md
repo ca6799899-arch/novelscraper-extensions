@@ -33,12 +33,12 @@ scripts/build-index.mjs        regenerates index.json
 | Free Web Novel | freewebnovel.com | from LNReader's plugin |
 | FuckNovelpia | fucknovelpia.com | from LNReader's plugin |
 | Novel Archive | novelarchive.cc | ours; uses the site's JSON API |
-| Novel Bin | novel-bin.com | ours; the site lists 30 chapters, the rest are numbered in order |
 | NovelBuddy | novelbuddy.me | from LNReader's plugin |
 | NovelCool | novelcool.com | from LNReader's plugin |
 | Novel Fire | novelfire.net | from LNReader's plugin |
 | Novel Hall | novelhall.com | from LNReader's plugin; often behind a browser check |
 | Novel Phoenix | novelphoenix.com | from LNReader's plugin |
+| NovelPing | novelping.com | ours; where Novel Bin moved (novelarrow.com forwards here), whole chapter list in one request |
 | OpenQuill | openquill.net | ours; paged chapter lists, author-locked chapters reported |
 | Ranobes | ranobes.net | LNReader's ranobes template pointed at ranobes.net |
 | Royal Road | royalroad.com | from LNReader's plugin |
