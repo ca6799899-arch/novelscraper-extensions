@@ -21,9 +21,10 @@ async function text(url) {
   return res.text();
 }
 
-// Lists carry a 200x89 crop of each cover (novel_200_89/), which a cover tile
-// stretches into a blur; the same name under novel/ is the whole 600x900 one.
-const fullCover = u => (u || undefined) && u.replace('/novel_200_89/', '/novel/');
+// Lists carry a thumbnail of each cover under novel_<width>_<height>/ (200x89
+// for some visitors, 80x113 for others, phones among them), which a cover tile
+// stretches into a blur; the same name under novel/ is the whole cover.
+const fullCover = u => (u || undefined) && u.replace(/\/novel_\d+_\d+\//, '/novel/');
 
 function rows($) {
   return $('h3.novel-title a').map((_, el) => {
@@ -57,7 +58,7 @@ class NovelPing {
   id = 'novelscraper.novelping';
   name = 'NovelPing';
   site = site;
-  version = '1.0.1';
+  version = '1.0.2';
   icon = '';
 
   async popularNovels(pageNo, { showLatestNovels }) {

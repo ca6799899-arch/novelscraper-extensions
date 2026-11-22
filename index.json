@@ -76,7 +76,7 @@
     "name": "NovelPing",
     "site": "https://novelping.com/",
     "lang": "English",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelping.js",
     "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelping.png"
   },
