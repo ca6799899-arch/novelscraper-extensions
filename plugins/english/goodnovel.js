@@ -85,7 +85,7 @@ class GoodNovel {
   id = 'novelscraper.goodnovel';
   name = 'GoodNovel';
   site = site;
-  version = '1.0.1';
+  version = '1.0.2';
   icon = '';
 
   async getPage(url) {
@@ -112,23 +112,43 @@ class GoodNovel {
 
   async searchNovels(searchTerm, page) {
     const query = cleanText(searchTerm);
+    const slug = query.toLowerCase()
+      .normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const urls = [
       site + 'search?keyword=' + encodeURIComponent(query) + '&page=' + encodeURIComponent(page),
-      site + 'tag/' + encodeURIComponent(query.toLowerCase()
-        .normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '-novel-stories' +
+      site + 'tag/' + slug + '-novel-stories' +
         (page > 1 ? '?page=' + encodeURIComponent(page) : ''),
+      site,
     ];
 
-    // GoodNovel's search shell can return without server-rendered result cards.
-    // Its public keyword/tag pages often expose the same book cards in HTML.
+    // A failed route (including HTTP 404) must not prevent trying the next
+    // public route. Some GoodNovel pages are client-rendered or unavailable
+    // to the lightweight fetcher.
+    const failures = [];
     for (const url of urls) {
-      const $ = load(await this.getPage(url));
-      const novels = extractNovelItems($);
-      if (novels.length) return novels;
+      try {
+        const $ = load(await this.getPage(url));
+        const novels = extractNovelItems($);
+        if (novels.length) {
+          const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
+          const ranked = novels.map(book => {
+            const title = book.name.toLowerCase();
+            const matches = terms.filter(term => title.includes(term)).length;
+            return { book, matches };
+          }).filter(item => item.matches > 0)
+            .sort((a, b) => b.matches - a.matches)
+            .map(item => item.book);
+          if (ranked.length) return ranked;
+        }
+      } catch (error) {
+        failures.push(error.message || String(error));
+      }
     }
 
-    throw new Error('GoodNovel did not expose readable book cards for this search. Its search page may require client-side loading; try opening the book directly or retry later.');
+    throw new Error('GoodNovel search could not find a matching public book listing. ' +
+      (failures.length ? 'Some search routes were unavailable (' + failures.join('; ') + '). ' : '') +
+      'Try the book page URL directly if you already have it.');
   }
 
   async parseNovel(novelPath) {
