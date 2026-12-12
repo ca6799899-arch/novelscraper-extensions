@@ -113,7 +113,7 @@ class GoodNovel {
   async searchNovels(searchTerm, page) {
     const query = cleanText(searchTerm);
     const slug = query.toLowerCase()
-      .normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const urls = [
       site + 'search?keyword=' + encodeURIComponent(query) + '&page=' + encodeURIComponent(page),
@@ -131,7 +131,7 @@ class GoodNovel {
         const $ = load(await this.getPage(url));
         const novels = extractNovelItems($);
         if (novels.length) {
-          const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
+          const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
           const ranked = novels.map(book => {
             const title = book.name.toLowerCase();
             const matches = terms.filter(term => title.includes(term)).length;
