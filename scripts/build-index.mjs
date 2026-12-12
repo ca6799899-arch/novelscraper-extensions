@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
-const RAW = 'https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/';
+const RAW = 'https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/feature/goodnovel-extension/';
 
 // A module stand-in: every property and call gives back another stand-in.
 const stub = () => new Proxy(function () {}, {
