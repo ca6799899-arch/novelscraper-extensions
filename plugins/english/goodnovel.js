@@ -85,7 +85,7 @@ class GoodNovel {
   id = 'novelscraper.goodnovel';
   name = 'GoodNovel';
   site = site;
-  version = '1.0.2';
+  version = '1.0.3';
   icon = '';
 
   async getPage(url) {
