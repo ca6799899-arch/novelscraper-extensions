@@ -4,7 +4,7 @@
     "name": "GoodNovel",
     "site": "https://www.goodnovel.com/",
     "lang": "English",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/feature/goodnovel-extension/plugins/english/goodnovel.js",
     "iconUrl": ""
   }
