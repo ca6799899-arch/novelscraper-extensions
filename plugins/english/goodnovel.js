@@ -111,13 +111,24 @@ class GoodNovel {
   }
 
   async searchNovels(searchTerm, page) {
-    const url = site + 'search?keyword=' + encodeURIComponent(searchTerm) + '&page=' + encodeURIComponent(page);
-    const $ = load(await this.getPage(url));
-    const novels = extractNovelItems($);
-    if (!novels.length) {
-      throw new Error('GoodNovel search returned no readable book listings. Check the search page or try again later.');
+    const query = cleanText(searchTerm);
+    const urls = [
+      site + 'search?keyword=' + encodeURIComponent(query) + '&page=' + encodeURIComponent(page),
+      site + 'tag/' + encodeURIComponent(query.toLowerCase()
+        .normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '-novel-stories' +
+        (page > 1 ? '?page=' + encodeURIComponent(page) : ''),
+    ];
+
+    // GoodNovel's search shell can return without server-rendered result cards.
+    // Its public keyword/tag pages often expose the same book cards in HTML.
+    for (const url of urls) {
+      const $ = load(await this.getPage(url));
+      const novels = extractNovelItems($);
+      if (novels.length) return novels;
     }
-    return novels;
+
+    throw new Error('GoodNovel did not expose readable book cards for this search. Its search page may require client-side loading; try opening the book directly or retry later.');
   }
 
   async parseNovel(novelPath) {
