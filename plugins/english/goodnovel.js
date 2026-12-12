@@ -85,7 +85,7 @@ class GoodNovel {
   id = 'novelscraper.goodnovel';
   name = 'GoodNovel';
   site = site;
-  version = '1.0.5';
+  version = '1.0.6';
   icon = '';
 
   async getPage(url) {
@@ -245,52 +245,43 @@ class GoodNovel {
 
   async parseChapter(chapterPath) {
     const $ = load(await this.getPage(pageUrl(chapterPath)));
-    const candidates = [
-      '#chapter-content',
-      '.chapter-content',
-      '.chapter-content-wrap',
-      '.read-content',
-      '.chapter-text',
-      '.content-text',
-    ];
+    const paragraphs = [];
+    let locked = false;
+    let reachedBoundary = false;
 
-    let content = '';
-    for (const selector of candidates) {
-      const node = $(selector).first();
-      if (node.length) {
-        content = node.html() || '';
-        if (cleanText(node.text()).length > 100) break;
+    // GoodNovel appends previews of several other chapters beneath the
+    // current chapter. Only collect the initial chapter text, stopping at
+    // the paywall/reader boundary before those previews begin.
+    $('p').each((_, element) => {
+      if (reachedBoundary) return;
+      const text = cleanText($(element).text());
+
+      if (/continue to read this book|scan code to download app|locked chapter|latest chapter|table of contents/i.test(text)) {
+        reachedBoundary = true;
+        locked = /continue to read this book|scan code to download app|locked chapter/i.test(text);
+        return;
       }
-    }
 
-    // Fallback for public server-rendered pages whose chapter wrapper changes.
-    if (!content || cleanText(load(content).text()).length < 40) {
-      const paragraphs = [];
-      let locked = false;
-      $('p').each((_, element) => {
-        const text = cleanText($(element).text());
-        if (/locked chapter|continue to read this book|scan code to download app/i.test(text)) {
-          locked = true;
-          return;
-        }
-        if (!text || /^(previous chapter|next chapter|download|expand)$/i.test(text)) return;
-        if (text.length > 20) paragraphs.push('<p>' + text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>');
-      });
-      content = paragraphs.join('\n');
-      if (locked) content += '\n<p><em>Further text is locked on GoodNovel. Unlock it through GoodNovel using its official options.</em></p>';
+      if (!text || /^author:/i.test(text) ||
+          /^(previous chapter|next chapter|download|expand)$/i.test(text)) return;
+
+      if (text.length > 15) {
+        paragraphs.push('<p>' + text.replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>');
+      }
+    });
+
+    let content = paragraphs.join('\\n');
+    if (locked) {
+      content += '\\n<p><em>This chapter continues behind GoodNovel's access restriction. Unlock it through GoodNovel using its official options.</em></p>';
     }
 
     if (!content || cleanText(load(content).text()).length < 20) {
-      throw new Error('No readable chapter text was exposed by GoodNovel. This chapter may require access through the official site or app.');
+      throw new Error('No readable text for this chapter was exposed by GoodNovel.');
     }
 
-    const pageText = cleanText($('body').text());
-    if (/locked chapter|continue to read this book/i.test(pageText) &&
-        !/Further text is locked on GoodNovel/i.test(cleanText(load(content).text()))) {
-      content += '\\n<p><em>Further text is locked on GoodNovel. Unlock it through GoodNovel using its official options.</em></p>';
-    }
-
-    // Never request, reconstruct, or bypass locked chapter content.
+    // Only return text belonging to this chapter's own page. Do not collect
+    // the "Latest chapter" previews, which contain excerpts from other chapters.
     return content;
   }
 
