@@ -5,8 +5,8 @@
     "site": "https://freewebnovel.com/",
     "lang": "English",
     "version": "2.2.6",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/freewebnovel.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/freewebnovel.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/freewebnovel.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/freewebnovel.png"
   },
   {
     "id": "novelscraper.fucknovelpia",
@@ -14,8 +14,8 @@
     "site": "https://fucknovelpia.com/",
     "lang": "English",
     "version": "1.1.1",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/fucknovelpia.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/fucknovelpia.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/fucknovelpia.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/fucknovelpia.png"
   },
   {
     "id": "novelscraper.novelarchive",
@@ -23,8 +23,8 @@
     "site": "https://novelarchive.cc/",
     "lang": "English",
     "version": "1.0.0",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelarchive.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelarchive.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelarchive.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelarchive.png"
   },
   {
     "id": "novelscraper.novelbuddy",
@@ -32,8 +32,8 @@
     "site": "https://novelbuddy.me/",
     "lang": "English",
     "version": "2.1.3",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelbuddy.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelbuddy.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelbuddy.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelbuddy.png"
   },
   {
     "id": "novelscraper.novelcool",
@@ -41,8 +41,8 @@
     "site": "https://www.novelcool.com",
     "lang": "English",
     "version": "1.0.1",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelcool.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelcool.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelcool.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelcool.png"
   },
   {
     "id": "novelscraper.novelfire",
@@ -50,8 +50,8 @@
     "site": "https://novelfire.net/",
     "lang": "English",
     "version": "1.4.5",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelfire.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelfire.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelfire.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelfire.png"
   },
   {
     "id": "novelscraper.novelhall",
@@ -59,8 +59,8 @@
     "site": "https://novelhall.com/",
     "lang": "English",
     "version": "1.0.6",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelhall.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelhall.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelhall.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelhall.png"
   },
   {
     "id": "novelscraper.novelphoenix",
@@ -68,8 +68,8 @@
     "site": "https://novelphoenix.com/",
     "lang": "English",
     "version": "1.0.2",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelphoenix.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelphoenix.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelphoenix.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelphoenix.png"
   },
   {
     "id": "novelscraper.novelping",
@@ -77,8 +77,8 @@
     "site": "https://novelping.com/",
     "lang": "English",
     "version": "1.0.2",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/novelping.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/novelping.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/novelping.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/novelping.png"
   },
   {
     "id": "novelscraper.openquill",
@@ -86,8 +86,8 @@
     "site": "https://openquill.net/",
     "lang": "English",
     "version": "1.0.0",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/openquill.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/openquill.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/openquill.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/openquill.png"
   },
   {
     "id": "novelscraper.ranobesnet",
@@ -95,8 +95,8 @@
     "site": "https://ranobes.net",
     "lang": "English",
     "version": "2.0.4",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/ranobesnet.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/ranobesnet.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/ranobesnet.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/ranobesnet.png"
   },
   {
     "id": "novelscraper.royalroad",
@@ -104,8 +104,8 @@
     "site": "https://www.royalroad.com/",
     "lang": "English",
     "version": "2.3.1",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/royalroad.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/royalroad.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/royalroad.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/royalroad.png"
   },
   {
     "id": "novelscraper.scribblehub",
@@ -113,8 +113,8 @@
     "site": "https://www.scribblehub.com/",
     "lang": "English",
     "version": "1.0.5",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/scribblehub.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/scribblehub.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/scribblehub.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/scribblehub.png"
   },
   {
     "id": "novelscraper.wuxiabox",
@@ -122,8 +122,8 @@
     "site": "https://www.wuxiabox.com",
     "lang": "English",
     "version": "1.0.4",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/wuxiabox.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/wuxiabox.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/wuxiabox.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/wuxiabox.png"
   },
   {
     "id": "novelscraper.wuxiaclick",
@@ -131,7 +131,16 @@
     "site": "https://wuxia.click/",
     "lang": "English",
     "version": "2.0.0",
-    "url": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/plugins/english/wuxiaclick.js",
-    "iconUrl": "https://raw.githubusercontent.com/mtgims/novelscraper-extensions/master/icons/wuxiaclick.png"
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/wuxiaclick.js",
+    "iconUrl": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/icons/wuxiaclick.png"
+  },
+  {
+    "id": "novelscraper.goodnovel",
+    "name": "GoodNovel",
+    "site": "https://www.goodnovel.com/",
+    "lang": "English",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/ca6799899-arch/novelscraper-extensions/master/plugins/english/goodnovel.js",
+    "iconUrl": ""
   }
 ]
