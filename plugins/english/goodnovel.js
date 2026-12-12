@@ -85,7 +85,7 @@ class GoodNovel {
   id = 'novelscraper.goodnovel';
   name = 'GoodNovel';
   site = site;
-  version = '1.0.4';
+  version = '1.0.5';
   icon = '';
 
   async getPage(url) {
@@ -201,9 +201,34 @@ class GoodNovel {
       if (nextText.length > summary.length) summary = nextText;
     });
 
-    const chapters = chapterLinks($);
+    // The book detail page only exposes a short "latest chapters" list
+    // (often chapters 8, 7, 6, 5). The full public catalogue is separate.
+    // Fetch it using GoodNovel's /book_catalog/<book-id>/1 route.
+    let chapters = [];
+    const bookIdMatch = url.match(/_([0-9]+)(?:[/?#]|$)/);
+    if (bookIdMatch) {
+      const catalogUrl = absoluteUrl('/book_catalog/' + bookIdMatch[1] + '/1');
+      try {
+        const catalogHtml = await this.getPage(catalogUrl);
+        chapters = chapterLinks(load(catalogHtml));
+      } catch (error) {
+        // Retain the chapter links visible on the book page as a fallback.
+      }
+    }
+
+    if (!chapters.length) chapters = chapterLinks($);
+
+    // GoodNovel displays its latest chapters first. NovelScraper should
+    // present chapters in reading order, from the earliest to the latest.
+    chapters.sort((a, b) => {
+      const an = Number(a.chapterNumber);
+      const bn = Number(b.chapterNumber);
+      if (Number.isFinite(an) && Number.isFinite(bn)) return an - bn;
+      return 0;
+    });
+
     if (!chapters.length) {
-      throw new Error('GoodNovel book page loaded, but its public chapter list could not be found.');
+      throw new Error('GoodNovel book page loaded, but its public chapter catalogue could not be found.');
     }
 
     return {
