@@ -136,16 +136,9 @@ class GoodNovel {
       $('meta[property="og:description"]').attr('content') || '';
 
     let author = '';
-    $('a').each((_, element) => {
-      if (author) return;
-      const text = cleanText($(element).text());
-      if (/^Lily Lee$/i.test(text)) author = text;
-    });
-    if (!author) {
-      const bodyText = cleanText($('body').text());
-      const match = bodyText.match(/Author:\\s*([^|]{2,80}?)(?:Synopsis|Catalog|Chapter|$)/i);
-      if (match) author = cleanText(match[1]);
-    }
+    const bodyText = cleanText($('body').text());
+    const authorMatch = bodyText.match(/Author:\\s*(.{2,80}?)(?=Synopsis|Catalog|Chapter|$)/i);
+    if (authorMatch) author = cleanText(authorMatch[1]);
 
     let summary = description;
     $('h1,h2,h3,h4').each((_, element) => {
@@ -211,6 +204,12 @@ class GoodNovel {
 
     if (!content || cleanText(load(content).text()).length < 20) {
       throw new Error('No readable chapter text was exposed by GoodNovel. This chapter may require access through the official site or app.');
+    }
+
+    const pageText = cleanText($('body').text());
+    if (/locked chapter|continue to read this book/i.test(pageText) &&
+        !/Further text is locked on GoodNovel/i.test(cleanText(load(content).text()))) {
+      content += '\\n<p><em>Further text is locked on GoodNovel. Unlock it through GoodNovel using its official options.</em></p>';
     }
 
     // Never request, reconstruct, or bypass locked chapter content.
