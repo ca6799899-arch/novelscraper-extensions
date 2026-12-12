@@ -85,7 +85,7 @@ class GoodNovel {
   id = 'novelscraper.goodnovel';
   name = 'GoodNovel';
   site = site;
-  version = '1.0.6';
+  version = '1.0.7';
   icon = '';
 
   async getPage(url) {
@@ -273,7 +273,7 @@ class GoodNovel {
 
     let content = paragraphs.join('\\n');
     if (locked) {
-      content += '\\n<p><em>This chapter continues behind GoodNovel's access restriction. Unlock it through GoodNovel using its official options.</em></p>';
+      content += '\\n<p><em>This chapter continues behind GoodNovel&#39;s access restriction. Unlock it through GoodNovel using its official options.</em></p>';
     }
 
     if (!content || cleanText(load(content).text()).length < 20) {
